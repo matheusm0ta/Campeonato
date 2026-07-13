@@ -429,7 +429,7 @@ type="date">
 
 <input 
 id="campeao"
-placeholder="🥇 Campeão">
+placeholder="🥇 Jogador Campeão">
 
 
 
@@ -441,13 +441,17 @@ placeholder="🏟️ Time campeão">
 
 <input 
 id="vice"
-placeholder="🥈 Vice campeão">
+placeholder="🥈 Jogador vice">
 
 
 
 <input 
 id="timeVice"
 placeholder="🏟️ Time vice">
+
+<input
+id="placar"
+placeholder="Placar">
 
 
 <br><br>
@@ -810,6 +814,8 @@ async function adicionarCampeonato() {
 
         timeVice: document.getElementById("timeVice").value,
 
+        placar: document.getElementById("placar").value,
+
         data: document.getElementById("data").value
 
     };
@@ -820,7 +826,8 @@ async function adicionarCampeonato() {
         !novo.campeao ||
         !novo.timeCampeao ||
         !novo.vice ||
-        !novo.timeVice
+        !novo.timeVice ||
+        !novo.placar
     ) {
 
         alert("Preencha todos os campos");
@@ -838,6 +845,7 @@ async function adicionarCampeonato() {
                 time_campeao: novo.timeCampeao,
                 vice: novo.vice,
                 time_vice: novo.timeVice,
+                placar: novo.placar,
                 data: novo.data
             })
             .select();
@@ -859,6 +867,7 @@ async function adicionarCampeonato() {
             timeCampeao: campeonato.time_campeao,
             vice: campeonato.vice,
             timeVice: campeonato.time_vice,
+            placar: campeonato.placar,
             data: campeonato.data
 
         });
@@ -1065,6 +1074,8 @@ function montarHistorico(lista){
 
         🥈 <strong>${c.vice}</strong>
         (${c.timeVice})
+
+        ${c.placar ? `<br><br>Placar: <strong>${c.placar}</strong>` : ""}
 
 
         </div>
@@ -1283,6 +1294,7 @@ async function carregarCampeonatos() {
             timeCampeao: campeonato.time_campeao,
             vice: campeonato.vice,
             timeVice: campeonato.time_vice,
+            placar: campeonato.placar,
             data: campeonato.data
         }));
 
