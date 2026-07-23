@@ -804,17 +804,17 @@ async function adicionarCampeonato() {
 
     let novo = {
 
-        edicao: document.getElementById("edicao").value,
+        edicao: limparTexto(document.getElementById("edicao").value),
 
-        campeao: document.getElementById("campeao").value,
+        campeao: limparTexto(document.getElementById("campeao").value),
 
-        timeCampeao: document.getElementById("timeCampeao").value,
+        timeCampeao: limparTexto(document.getElementById("timeCampeao").value),
 
-        vice: document.getElementById("vice").value,
+        vice: limparTexto(document.getElementById("vice").value),
 
-        timeVice: document.getElementById("timeVice").value,
+        timeVice: limparTexto(document.getElementById("timeVice").value),
 
-        placar: document.getElementById("placar").value,
+        placar: limparTexto(document.getElementById("placar").value),
 
         data: document.getElementById("data").value
 
@@ -905,15 +905,11 @@ function limparCampos(){
 
 function criarContagem(lista, campo){
 
-
     let resultado = {};
-
 
     lista.forEach(item=>{
 
-
-        let nome = item[campo];
-
+        let nome = limparTexto(item[campo]);
 
         if(nome){
 
@@ -922,17 +918,18 @@ function criarContagem(lista, campo){
 
         }
 
-
     });
-
-
 
     return Object.entries(resultado)
     .sort((a,b)=>b[1]-a[1]);
 
 }
 
-
+function limparTexto(texto) {
+    return texto
+        ? texto.trim().replace(/\s+/g, " ")
+        : "";
+}
 
 
 function alternarLista(id){
